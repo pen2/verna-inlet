@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b1b">
+<title>ヴェルナの入り江 | Verna Inlet</title>
+<meta name="description" content="本土の元漁師が、海水の消えた入り江を歩く。一人称3D探索ゲーム。">
+<link rel="canonical" href="https://cygnus2.jp/games/verna-inlet/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ヴェルナの入り江 | Verna Inlet">
+<meta property="og:description" content="嵐がやむと、船は入り江の底にいた。水位を操り、灯の消えた島を歩く一人称3D探索ゲーム。">
+<meta property="og:url" content="https://cygnus2.jp/games/verna-inlet/">
+<meta property="og:image" content="https://cygnus2.jp/wp-content/plugins/verna-inlet/public/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="暮れかけたヴェルナ島の入り江">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:secure_url" content="https://cygnus2.jp/wp-content/plugins/verna-inlet/public/share.jpg">
+<meta name="twitter:title" content="ヴェルナの入り江 | Verna Inlet">
+<meta name="twitter:description" content="嵐がやむと、船は入り江の底にいた。水位を操り、灯の消えた島を歩く一人称3D探索ゲーム。">
+<meta name="twitter:image" content="https://cygnus2.jp/wp-content/plugins/verna-inlet/public/share.jpg">
+<meta name="twitter:image:alt" content="暮れかけたヴェルナ島の入り江">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="cover" aria-hidden="true"></div>
+  <canvas id="world" tabindex="0" aria-label="島の3D風景。ドラッグまたは矢印キーで視点を動かせます。"></canvas>
+  <div id="lens" aria-hidden="true"></div>
+  <main id="titleScreen">
+    <div id="titleContent">
+      <div class="wordmark"><span></span>VERNA INLET</div>
+      <h1>ヴェルナの入り江</h1>
+      <p class="synopsis">嵐が過ぎたヴェルナ島。<br>入り江の底で、一艘の船が目覚めを待っている。</p>
+      <div class="title-actions"><button id="begin" class="gold">探索を始める</button><button id="legacy" class="secondary" hidden>旧版の続きから</button><button id="newGame" class="secondary" hidden>最初から</button></div>
+      <p id="saveCaption">進行は自動で記録されます</p>
+    </div>
+    <div class="title-footer"><span class="footer-rule"></span><button id="titleHelp">操作方法</button><small class="credit">このゲームは ChatGPT Astra 6.3 で開発しました。</small></div>
+  </main>
+  <div id="points" hidden aria-label="周囲の目印"></div>
+  <div id="hud" hidden>
+    <header class="location"><small id="locEn"></small><h2 id="locName"></h2></header>
+    <div class="tools"><button id="notes" aria-label="航海手帳"><i data-i="book"></i><span>手帳</span><b id="notecount"></b></button><button id="pause" aria-label="メニュー"><i data-i="pause"></i></button></div>
+    <div class="objective"><span class="objective-dot"></span><span id="objective"></span></div>
+    <div class="near-tools"><button id="around" aria-label="周囲を調べる" aria-expanded="false"><i data-i="compass"></i><span>周囲を調べる</span></button></div>
+    <div id="nearby" hidden></div>
+    <div id="toast" role="status"></div>
+    <div id="entry" aria-hidden="true"><span></span><strong></strong></div>
+  </div>
+  <button id="titleSound" class="title-sound" aria-label="音を切り替える"></button>
+  <div id="fade" aria-hidden="true"></div>
+  <div id="blackout" aria-hidden="true"></div><div id="cine" role="status" hidden><p id="cineText"></p></div>
+  <section id="overlay" class="dialog-overlay" hidden><div id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></div></section>
+  <section id="outro" hidden>
+    <div class="outro-card">
+      <div class="wordmark"><span></span><b id="endEn"></b></div>
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <div class="end-actions">
+        <button id="epilogue" class="gold" hidden>後日談を読む</button>
+        <button id="retry" class="secondary"></button>
+        <a id="shareX" class="secondary" hidden target="_blank" rel="noopener noreferrer">Xに感想を投稿する</a>
+        <button id="endMenu" class="secondary">表題に戻る</button>
+      </div>
+      <small class="credit">このゲームは ChatGPT Astra 6.3 で開発しました。</small>
+    </div>
+  </section>
+  <div id="load" hidden>水面を描画しています…</div>
+  <noscript>このゲームにはJavaScriptとWebGLが必要です。</noscript>
+</div>
+<script src="geometry.js"></script><script src="walk.js"></script><script src="shaders.js"></script><script src="props.js"></script><script src="buildings.js"></script><script src="scenes.js"></script><script src="machines.js"></script><script src="inlet-maps.js"></script><script src="settlement.js"></script><script src="harbor-end.js"></script><script src="renderer.js"></script><script src="story.js"></script><script src="soundscape.js"></script><script src="game.js"></script>
+</body></html>
